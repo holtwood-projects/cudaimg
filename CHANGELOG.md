@@ -7,6 +7,9 @@ GPU 核心编程，并为每个 kernel 提供逐像素对比的纯 CPU 参考实
 
 ## [Unreleased]
 
+_(暂无)_
+
+## [v0.1.0] - 2026-09-28
 ### 新增
 
 - 从零实现完整 GPU 图像处理库：`DeviceBuffer` / `ExecutionContext` 以 RAII 管理显存与
