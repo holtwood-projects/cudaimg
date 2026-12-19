@@ -36,12 +36,13 @@ GPU 核心编程，并为每个 kernel 提供逐像素对比的纯 CPU 参考实
 - `ImageProcessor` 门面补全全部算子类别并统一返回 `GpuImage`；`convolve` / `resize` 开放
   插值与边界模式选择。
 - 各算子采用统一的 `ensureOutputSize` 尺寸校验，减少重复代码并修正个别算子正确性。
-- 构建减负：CMake 升级到 C++17，install 目标可选化，FetchContent 改为浅克隆，移除外部
+- 构建减负：CMake 升级到 C++17，install 目标可选化，FetchContent 固定依赖 commit，移除外部
   benchmark 依赖。
 - 统一 clang-format 风格并精简中文化工程 / 协作文档，README 多次重写以对齐项目新定位。
 
 ### 修复
 
+- 修复 stb FetchContent 使用浅克隆时，上游 master 前进后无法检出固定历史 commit 的构建失败。
 - 修复 `CudaException` 未定义行为、`MemoryManager` 显存池生命周期与 `DeviceBuffer::fromRaw` /
   `detach` 的语义问题。
 - 加固核心错误处理、参数校验与整数溢出防护，修正 pipeline 批次校验与 resize 调用。

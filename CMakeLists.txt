@@ -86,9 +86,8 @@ if(CUDAIMG_ENABLE_IO)
     FetchContent_Declare(
         stb
         GIT_REPOSITORY https://github.com/nothings/stb.git
-        # stb master HEAD（2026-08 经 git ls-remote 核实；旧 commit 在上游不存在会导致配置失败）
+        # 固定上游 commit。不能使用 shallow clone：上游 master 前进后，浅克隆不再包含该历史 commit。
         GIT_TAG 2c980bb59875b0d32144a71867fbdebb2f77cd20
-        GIT_SHALLOW ON
         CONFIGURE_COMMAND ""
         BUILD_COMMAND ""
     )
